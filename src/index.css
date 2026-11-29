@@ -1,120 +1,126 @@
-/* src/index.css */
 @import "tailwindcss";
 
-/* Base styles - these will be reset-safe */
+/* Design tokens from the Figma V4 file (metallic black). */
+@theme {
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1200px;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-brand: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-metal-950: #08090a;
+  --color-metal-900: #0d0e10;
+  --color-metal-800: #141518;
+  --color-metal-700: #1e2024;
+  --color-metal-500: #3c3f46;
+  --color-metal-300: #9a9ca2;
+  --color-metal-200: #c9cacd;
+  --color-metal-100: #d6d7da;
+  --color-metal-50: #f4f4f5;
+  --color-ink: #0a0a0b;
+  --color-fog: #a6a6a8; /* body copy on the landing page */
+  --color-mist: #f5f7fb; /* headings on the landing page */
+  --color-coal: #1c1c1c; /* text on light plates */
+  --color-slate: #505151; /* secondary text on light cards */
+}
+
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  html {
+    background: var(--color-metal-950);
+    color: var(--color-metal-50);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #000D20;
-    font-family: 'FiraCode', monospace;
-  }
-
-  /* Font faces */
-  @font-face {
-    font-family: 'FiraCode';
-    src: url('/fonts/FiraCode-Light.ttf') format('truetype');
-    font-weight: 300;
-    font-style: normal;
-  }
-
-  @font-face {
-    font-family: 'FiraCode';
-    src: url('/fonts/FiraCode-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  @font-face {
-    font-family: 'FiraCode';
-    src: url('/fonts/FiraCode-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-  }
-
-  @font-face {
-    font-family: 'FiraCode';
-    src: url('/fonts/FiraCode-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-  }
-
-  @font-face {
-    font-family: 'FiraCode';
-    src: url('/fonts/FiraCode-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-  }
-
-  button {
-    background: none;
-    border: none;
-    cursor: pointer;
+    margin: 0;
+    min-height: 100vh;
   }
 
   a {
+    color: inherit;
     text-decoration: none;
-    color: #FFFFFF;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
     cursor: pointer;
   }
 
-  li {
-    list-style: none;
+  :focus-visible {
+    outline: 2px solid var(--color-metal-50);
+    outline-offset: 2px;
   }
-
-  input {
-    color: #FFFFFF;
-    background-color: transparent;
-
-  }
-
-  textarea {
-    color: #FFFFFF;
-    background-color: transparent;
-  }
-  
 }
 
-/* Component styles - reusable classes */
 @layer components {
-  .link {
-    text-decoration: none;
-    color: #000000;
-    cursor: pointer;
+  /* Page background: metallic black gradient with a faint 48px grid. */
+  .page-bg {
+    position: relative;
+    background-image: linear-gradient(
+      118deg,
+      #1a1b1e 0%,
+      #0b0c0e 21.875%,
+      #141517 38.75%,
+      #08090a 62.5%
+    );
   }
 
-  .social-links a {
-    font-size: 15px;
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(154 156 162 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(154 156 162 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: 48px 15px;
   }
 
-  .slash {
-    color: #00E5FF;
+  /* Hairline card used across the site. */
+  .card {
+    position: relative;
+    background: rgb(255 255 255 / 0.01);
+    border: 1px solid rgb(255 255 255 / 0.12);
   }
 
-  .pound-sign {
-    font-size: 20px;
+  .tag {
+    display: inline-flex;
+    align-items: flex-start;
+    padding: 4px 8px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-metal-300);
+    white-space: nowrap;
   }
 
-  input {
-    @apply w-full h-[40px] border border-white mt-[10px] mb-[20px] px-[10px];
+  .text-link {
+    text-decoration: underline;
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
   }
 
-  .text-place {
-    @apply h-[80px] w-full border border-white mt-[10px] mb-[20px] p-[10px];
+  .hover-lift {
+    transition: opacity 150ms ease, color 150ms ease, border-color 150ms ease,
+      background-color 150ms ease;
   }
-
-  @media (min-width: 768px) {
-    .links {
-      font-size: 25px;
-    }
-    .pound-sign{
-      font-size: 35px;
-    }
+  .hover-lift:hover {
+    opacity: 0.8;
   }
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

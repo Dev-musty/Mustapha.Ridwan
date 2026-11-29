@@ -1,24 +1,25 @@
-import { createBrowserRouter } from "react-router-dom";
+import { Navigate, createBrowserRouter } from "react-router-dom";
+import Root from "./Root.tsx";
 import Home from "../pages/Home.tsx";
-import About from "../pages/About.tsx";
-import Project from "../pages/Project.tsx";
-import Contact from "../pages/Contact.tsx";
+import Experience from "../pages/Experience.tsx";
+import Projects from "../pages/Projects.tsx";
+import ProjectDetail from "../pages/ProjectDetail.tsx";
+import Skills from "../pages/Skills.tsx";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Home />,
-  },
-  {
-    path: "/about",
-    element: <About />,
-  },
-  {
-    path: "/project",
-    element: <Project />,
-  },
-  {
-    path: "/contact",
-    element: <Contact />,
+    element: <Root />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/experience", element: <Experience /> },
+      { path: "/projects", element: <Projects /> },
+      { path: "/projects/:slug", element: <ProjectDetail /> },
+      { path: "/skills", element: <Skills /> },
+      // Old V1 routes
+      { path: "/about", element: <Navigate to="/" replace /> },
+      { path: "/project", element: <Navigate to="/projects" replace /> },
+      { path: "/contact", element: <Navigate to="/" replace /> },
+      { path: "*", element: <Navigate to="/" replace /> },
+    ],
   },
 ]);
