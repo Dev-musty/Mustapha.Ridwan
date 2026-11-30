@@ -2,6 +2,26 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
 import { profile } from "../content";
+import { delay, useReveal } from "./useReveal";
+
+/* ---------- Scroll reveal wrapper ---------- */
+
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delayMs?: number;
+}) {
+  const [ref, shown] = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`reveal ${shown ? "is-visible" : ""} ${className}`} style={delay(delayMs)}>
+      {children}
+    </div>
+  );
+}
 
 /* ---------- Corner brackets (top-right + bottom-left) ---------- */
 
@@ -9,11 +29,11 @@ export function Corners({ size = 14 }: { size?: number }) {
   const bar = "absolute bg-metal-50";
   return (
     <>
-      <span aria-hidden className="pointer-events-none absolute -top-[2px] -right-[2px]" style={{ width: size, height: size }}>
+      <span aria-hidden className="corner corner-tr pointer-events-none absolute -top-[2px] -right-[2px]" style={{ width: size, height: size }}>
         <span className={`${bar} left-0 top-0 h-[2px] w-full`} />
         <span className={`${bar} right-0 top-0 w-[2px] h-full`} />
       </span>
-      <span aria-hidden className="pointer-events-none absolute -bottom-[2px] -left-[2px]" style={{ width: size, height: size }}>
+      <span aria-hidden className="corner corner-bl pointer-events-none absolute -bottom-[2px] -left-[2px]" style={{ width: size, height: size }}>
         <span className={`${bar} left-0 bottom-0 h-[2px] w-full`} />
         <span className={`${bar} left-0 top-0 w-[2px] h-full`} />
       </span>
@@ -67,17 +87,17 @@ export function Footer({ tone = "page" }: { tone?: "landing" | "page" }) {
           <div className="flex shrink-0 items-start gap-2.5">
             <a
               href={`mailto:${profile.email}`}
-              className="hover-lift rounded-[2px] bg-metal-50 px-5 py-[13px] text-[16px] font-medium text-metal-950"
+              className="rounded-[2px] bg-metal-50 px-5 py-[13px] text-[16px] font-medium text-metal-950 transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.98]"
             >
               Let’s talk
             </a>
             <Link
               to="/projects"
-              className="hover-lift flex items-center gap-2.5 rounded-[2px] border border-white/10 bg-white/[0.06] py-[13px] pl-5 pr-3.5 text-[16px] font-medium text-metal-50"
+              className="group flex items-center gap-2.5 rounded-[2px] border border-white/10 bg-white/[0.06] py-[13px] pl-5 pr-3.5 text-[16px] font-medium text-metal-50 transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
             >
               My work
               <span className="flex size-5 items-center justify-center rounded-full bg-white/[0.16]">
-                <LuArrowUpRight size={12} aria-hidden />
+                <LuArrowUpRight size={12} aria-hidden className="nudge nudge-out" />
               </span>
             </Link>
           </div>
@@ -109,7 +129,7 @@ export function PageShell({
       <div className="relative">
         <PageHeader />
         <main className={`px-5 pb-[72px] md:px-12 md:pb-24 lg:px-20 lg:pb-[120px] ${pt}`}>
-          <div className="mx-auto w-full" style={{ maxWidth: width }}>
+          <div className="rise mx-auto w-full" style={{ maxWidth: width }}>
             {children}
           </div>
         </main>
@@ -122,14 +142,14 @@ export function PageShell({
 export function BackLink({ to, label, arrow = "icon" }: { to: string; label: string; arrow?: "icon" | "text" }) {
   if (arrow === "text") {
     return (
-      <Link to={to} className="hover-lift inline-block text-[16px] font-medium text-metal-300">
-        ← {label}
+      <Link to={to} className="group inline-block text-[16px] font-medium text-metal-300 transition-colors duration-200 hover:text-metal-50">
+        <span className="nudge nudge-back">←</span> {label}
       </Link>
     );
   }
   return (
-    <Link to={to} className="hover-lift inline-flex items-center gap-2 text-[14px] font-medium text-metal-300">
-      <LuArrowLeft size={14} aria-hidden />
+    <Link to={to} className="group inline-flex items-center gap-2 text-[14px] font-medium text-metal-300 transition-colors duration-200 hover:text-metal-50">
+      <LuArrowLeft size={14} aria-hidden className="nudge nudge-back" />
       {label}
     </Link>
   );
@@ -141,10 +161,13 @@ export function Points({
   items,
   size = "md",
   gap = "gap-3",
+  stagger = false,
 }: {
   items: string[];
   size?: "md" | "lg";
   gap?: string;
+  /** Fade items in one by one when a parent has data-open="true". */
+  stagger?: boolean;
 }) {
   const text =
     size === "lg"
@@ -153,8 +176,12 @@ export function Points({
   const dot = size === "lg" ? "mt-[10px] lg:mt-[12px]" : "mt-[9px]";
   return (
     <ul className={`flex flex-col ${gap}`}>
-      {items.map((t) => (
-        <li key={t} className="flex items-start gap-3.5">
+      {items.map((t, i) => (
+        <li
+          key={t}
+          className={`flex items-start gap-3.5 ${stagger ? "stagger-item" : ""}`}
+          style={stagger ? delay(80 + i * 55) : undefined}
+        >
           <span aria-hidden className={`${dot} size-[5px] shrink-0 rounded-full bg-metal-300`} />
           <span className={`${text} flex-1 text-metal-200`}>{t}</span>
         </li>

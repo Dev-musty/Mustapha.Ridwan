@@ -6,6 +6,7 @@ import roadMobile from "../assets/journey/road-mobile.svg";
 import { journey, toolkit, type JourneyStop } from "../content";
 import { SkillGlyph } from "./icons";
 import { Corners } from "./ui";
+import { delay, useReveal } from "./useReveal";
 
 type Variant = "desktop" | "tablet" | "mobile";
 
@@ -63,13 +64,13 @@ const STOP_TEXT: Record<Variant, { title: string; body: string; pad: string }> =
   mobile: { title: "text-[14px]", body: "text-[12px] leading-[16px]", pad: "pt-2.5 pb-3 px-3" },
 };
 
-function Stop({ stop, variant, pos }: { stop: JourneyStop; variant: Variant; pos: (typeof LAYOUT)["desktop"]["stops"][number] }) {
+function Stop({ stop, variant, pos, shown, index }: { stop: JourneyStop; variant: Variant; pos: (typeof LAYOUT)["desktop"]["stops"][number]; shown: boolean; index: number }) {
   const t = STOP_TEXT[variant];
   const end = pos.align === "end";
   const fluid = variant === "mobile";
   return (
     <li
-      className={`absolute flex flex-col gap-1.5 ${end ? "items-end text-right" : "items-start"} ${
+      className={`reveal ${shown ? "is-visible" : ""} absolute flex flex-col gap-1.5 ${end ? "items-end text-right" : "items-start"} ${
         stop.current
           ? `rounded-[2px] bg-metal-50 shadow-[0_0_24px_rgba(255,255,255,0.12)] ${t.pad}`
           : ""
@@ -78,6 +79,7 @@ function Stop({ stop, variant, pos }: { stop: JourneyStop; variant: Variant; pos
         left: pos.x,
         top: pos.y,
         width: fluid ? `min(${pos.w}px, calc(100% - ${pos.x + 4}px))` : pos.w,
+        ...delay(500 + index * 180),
       }}
     >
       <span
@@ -93,17 +95,17 @@ function Stop({ stop, variant, pos }: { stop: JourneyStop; variant: Variant; pos
   );
 }
 
-function Road({ variant }: { variant: Variant }) {
+function Road({ variant, shown }: { variant: Variant; shown: boolean }) {
   const l = LAYOUT[variant];
   return (
     <div
       className="relative overflow-hidden"
       style={variant === "mobile" ? { width: "100%", maxWidth: l.w, height: l.h } : { width: l.w, height: l.h }}
     >
-      <img src={l.road} alt="" aria-hidden width={l.w} height={l.h} className="absolute left-0 top-0 max-w-none" />
+      <img src={l.road} alt="" aria-hidden width={l.w} height={l.h} className={`road-draw ${shown ? "is-visible" : ""} absolute left-0 top-0 max-w-none`} />
       <ol aria-label="Career journey">
         {journey.map((s, i) => (
-          <Stop key={s.date} stop={s} variant={variant} pos={l.stops[i]} />
+          <Stop key={s.date} stop={s} variant={variant} pos={l.stops[i]} shown={shown} index={i} />
         ))}
       </ol>
     </div>
@@ -111,7 +113,7 @@ function Road({ variant }: { variant: Variant }) {
 }
 
 /* Toolkit tiles in an inverted L around the card's top-left corner. */
-function Toolkit({ variant }: { variant: Variant }) {
+function Toolkit({ variant, shown }: { variant: Variant; shown: boolean }) {
   const cfg = {
     desktop: { tile: 52, step: 62, x0: -26, y0: -26, across: 7, logo: 24, viewAll: { x: 406, y: -10 } },
     tablet: { tile: 52, step: 56, x0: -26, y0: -26, across: 7, logo: 24, viewAll: { x: 370, y: -10 } },
@@ -129,10 +131,10 @@ function Toolkit({ variant }: { variant: Variant }) {
             <li
               key={t.name}
               title={t.name}
-              className={`absolute flex items-center justify-center border border-white/10 ${
+              className={`pop ${shown ? "is-visible" : ""} absolute flex items-center justify-center border border-white/10 ${
                 t.inverted ? "bg-metal-50 text-metal-950" : "bg-metal-700 text-metal-50"
               } ${small ? "rounded-[1.5px] drop-shadow-[0_6px_6px_rgba(5,10,26,0.5)]" : "rounded-[2px] drop-shadow-[0_8px_8px_rgba(5,10,26,0.5)]"}`}
-              style={{ left: x - 1, top: y - 1, width: cfg.tile, height: cfg.tile }}
+              style={{ left: x - 1, top: y - 1, width: cfg.tile, height: cfg.tile, ...delay(i * 45) }}
             >
               <SkillGlyph icon={t.icon} size={cfg.logo} />
               <span className="sr-only">{t.name}</span>
@@ -142,18 +144,19 @@ function Toolkit({ variant }: { variant: Variant }) {
       </ul>
       <Link
         to="/skills"
-        className="hover-lift absolute flex items-center gap-1.5 text-[14px] font-medium leading-[1.4] text-mist"
-        style={{ left: cfg.viewAll.x - 1, top: cfg.viewAll.y - 1 }}
+        className={`pop ${shown ? "is-visible" : ""} group absolute flex items-center gap-1.5 text-[14px] font-medium leading-[1.4] text-mist`}
+        style={{ left: cfg.viewAll.x - 1, top: cfg.viewAll.y - 1, ...delay(cfg.across * 45) }}
       >
-        View all <LuArrowRight size={14} aria-hidden />
+        View all <LuArrowRight size={14} aria-hidden className="nudge nudge-x" />
       </Link>
     </>
   );
 }
 
 export function Journey() {
+  const [ref, shown] = useReveal<HTMLElement>(0.1);
   return (
-    <section aria-labelledby="journey-title">
+    <section ref={ref} aria-labelledby="journey-title">
       {/* Desktop */}
       <div className="hidden lg:block">
         <div className="card relative mx-auto h-[860px] w-[960px]">
@@ -164,10 +167,10 @@ export function Journey() {
             <p className="absolute left-10 top-[52px] z-10 whitespace-nowrap font-mono text-[14px] text-white">
               2+ years · aug 2024 → now
             </p>
-            <Road variant="desktop" />
+            <Road variant="desktop" shown={shown} />
           </div>
           <Corners size={18} />
-          <Toolkit variant="desktop" />
+          <Toolkit variant="desktop" shown={shown} />
         </div>
       </div>
 
@@ -175,9 +178,9 @@ export function Journey() {
       <div className="hidden pt-6 md:block lg:hidden">
         <div className="card relative w-[calc(100%-40px)] max-w-[698px] pt-9 pb-9 pl-10">
           <Header size="md" />
-          <Road variant="tablet" />
+          <Road variant="tablet" shown={shown} />
           <Corners size={18} />
-          <Toolkit variant="tablet" />
+          <Toolkit variant="tablet" shown={shown} />
         </div>
       </div>
 
@@ -185,9 +188,9 @@ export function Journey() {
       <div className="pt-11 md:hidden">
         <div className="card relative py-[30px] pl-11 pr-5">
           <Header size="sm" />
-          <Road variant="mobile" />
+          <Road variant="mobile" shown={shown} />
           <Corners size={18} />
-          <Toolkit variant="mobile" />
+          <Toolkit variant="mobile" shown={shown} />
         </div>
       </div>
     </section>

@@ -3,7 +3,8 @@ import { LuArrowUpRight, LuLinkedin, LuMail } from "react-icons/lu";
 import resume from "../assets/MUSTHAPHA RIDWAN RESUME.pdf";
 import { companies, profile, projects, type Company, type Project } from "../content";
 import { Journey } from "../v2/Journey";
-import { Corners, Footer, Logo } from "../v2/ui";
+import { Corners, Footer, Logo, Reveal } from "../v2/ui";
+import { delay } from "../v2/useReveal";
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
       <div className="grid-bg absolute inset-0" aria-hidden />
       <div className="relative">
         <header className="px-5 pt-6 pb-10 md:px-12 md:pt-7 md:pb-11 lg:px-20 lg:pt-8 lg:pb-8">
-          <div className="mx-auto flex h-5 max-w-[1280px] items-center md:h-6 lg:h-11">
+          <div className="rise mx-auto flex h-5 max-w-[1280px] items-center md:h-6 lg:h-11">
             <Logo />
           </div>
         </header>
@@ -19,7 +20,9 @@ export default function Home() {
         <main>
           <section className="px-5 pt-10 pb-[72px] md:px-12 md:pb-24 lg:px-20 lg:pt-14 lg:pb-[140px]">
             <div className="mx-auto flex max-w-[1280px] flex-col gap-5 md:gap-12 lg:gap-14">
-              <About />
+              <div className="rise" style={delay(80)}>
+                <About />
+              </div>
               <Journey />
             </div>
           </section>
@@ -34,6 +37,9 @@ export default function Home() {
 
 /* ---------- About ---------- */
 
+const iconBtn =
+  "flex size-11 items-center justify-center rounded-[2px] border border-white/[0.16] bg-white/[0.04] text-metal-50 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 md:size-10";
+
 function About() {
   const strong = "font-medium text-metal-50";
   return (
@@ -45,15 +51,15 @@ function About() {
         <span className={strong}>AI agents</span>.
       </p>
       <div className="flex items-center gap-3">
-        <a href={`mailto:${profile.email}`} aria-label="Email me" className="hover-lift flex size-11 items-center justify-center rounded-[2px] border border-white/[0.16] bg-white/[0.04] text-metal-50 md:size-10">
+        <a href={`mailto:${profile.email}`} aria-label="Email me" className={iconBtn}>
           <LuMail size={18} aria-hidden />
         </a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hover-lift flex size-11 items-center justify-center rounded-[2px] border border-white/[0.16] bg-white/[0.04] text-metal-50 md:size-10">
+        <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className={iconBtn}>
           <LuLinkedin size={18} aria-hidden />
         </a>
-        <a href={resume} target="_blank" rel="noreferrer" className="hover-lift flex items-center gap-1.5 py-2.5 pl-2 text-[16px] font-medium text-mist">
+        <a href={resume} target="_blank" rel="noreferrer" className="group flex items-center gap-1.5 py-2.5 pl-2 text-[16px] font-medium text-mist">
           <span className="text-link">Résumé</span>
-          <LuArrowUpRight size={14} aria-hidden />
+          <LuArrowUpRight size={14} aria-hidden className="nudge nudge-out" />
         </a>
       </div>
       <Corners />
@@ -65,8 +71,12 @@ function About() {
 
 function ViewAll({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} aria-label={label} className="hover-lift shrink-0 whitespace-nowrap text-[14px] font-medium text-fog lg:text-[16px]">
-      View all →
+    <Link
+      to={to}
+      aria-label={label}
+      className="group shrink-0 whitespace-nowrap text-[14px] font-medium text-fog transition-colors duration-200 hover:text-mist lg:text-[16px]"
+    >
+      View all <span className="nudge nudge-x">→</span>
     </Link>
   );
 }
@@ -79,18 +89,18 @@ function ExperiencePreview() {
   return (
     <section aria-labelledby="experience-title" className="px-5 pt-14 pb-20 md:px-12 md:pt-16 md:pb-24 lg:px-20 lg:pt-14 lg:pb-[120px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-14 md:gap-16 lg:gap-[72px]">
-        <div className="flex items-end justify-between">
+        <Reveal className="flex items-end justify-between">
           <h2 id="experience-title" className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-mist lg:text-[40px]">
             EXPERIENCE
           </h2>
           <div className="lg:pb-3.5">
             <ViewAll to="/experience" label="View all experience" />
           </div>
-        </div>
+        </Reveal>
 
         {tracks.map(({ title, track }) => (
           <div key={track} className="flex flex-col gap-6 md:gap-7 lg:gap-10">
-            <div className="flex flex-col gap-6 md:gap-7 lg:gap-5">
+            <Reveal className="flex flex-col gap-6 md:gap-7 lg:gap-5">
               <h3 className="text-[20px] font-bold leading-[1.15] tracking-[-0.02em] text-mist md:text-[24px]">{title}</h3>
               <div className="flex flex-col gap-[22px] lg:gap-7">
                 {companies
@@ -99,18 +109,20 @@ function ExperiencePreview() {
                     <CareerItem key={c.name} company={c} />
                   ))}
               </div>
-            </div>
+            </Reveal>
 
             <div className="flex flex-col gap-6 md:gap-7 lg:gap-5">
-              <div className="flex items-center justify-between">
+              <Reveal className="flex items-center justify-between">
                 <h3 className="text-[20px] font-bold leading-[1.15] tracking-[-0.02em] text-mist md:text-[24px]">SELECTED WORK</h3>
                 <ViewAll to="/projects" label="View all projects" />
-              </div>
+              </Reveal>
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4 lg:gap-5">
                 {projects
                   .filter((p) => p.track === track && p.featured)
-                  .map((p) => (
-                    <WorkCard key={p.slug} project={p} />
+                  .map((p, i) => (
+                    <Reveal key={p.slug} delayMs={i * 110} className="flex">
+                      <WorkCard project={p} />
+                    </Reveal>
                   ))}
               </div>
             </div>
@@ -157,7 +169,7 @@ function WorkCard({ project }: { project: Project }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className="card hover-lift flex flex-col gap-2.5 px-5 pt-[18px] pb-5 hover:border-white/25 md:px-[22px] md:pt-5 md:pb-[22px] lg:px-7 lg:pt-[26px] lg:pb-7"
+      className="card group flex w-full flex-col gap-2.5 px-5 pt-[18px] pb-5 transition-[background-color,border-color] duration-300 hover:border-white/25 hover:bg-white/[0.03] md:px-[22px] md:pt-5 md:pb-[22px] lg:px-7 lg:pt-[26px] lg:pb-7"
     >
       <span className="text-[18px] font-semibold leading-[1.6] text-mist lg:text-[20px]">{project.name}</span>
       <span className="text-[14px] leading-[1.6] text-fog lg:text-[16px]">{project.summary}</span>

@@ -100,9 +100,9 @@ export default function ProjectDetail() {
 
 function OutLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="hover-lift inline-flex items-center gap-1.5 py-1 text-[16px] font-medium text-metal-50">
+    <a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-1 text-[16px] font-medium text-metal-50">
       <span className="text-link">{children}</span>
-      <LuArrowUpRight size={14} aria-hidden />
+      <LuArrowUpRight size={14} aria-hidden className="nudge nudge-out" />
     </a>
   );
 }
