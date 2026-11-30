@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
+import { Arrow } from "./icons";
 import { profile } from "../content";
 import lockup from "../assets/brand/mustrid-lockup.svg";
 import { delay, useReveal } from "./useReveal";
@@ -140,17 +141,15 @@ export function PageShell({
   );
 }
 
-export function BackLink({ to, label, arrow = "icon" }: { to: string; label: string; arrow?: "icon" | "text" }) {
-  if (arrow === "text") {
-    return (
-      <Link to={to} className="group inline-block text-[16px] font-medium text-metal-300 transition-colors duration-200 hover:text-metal-50">
-        <span className="nudge nudge-back">←</span> {label}
-      </Link>
-    );
-  }
+export function BackLink({ to, label, size = "sm" }: { to: string; label: string; size?: "sm" | "md" }) {
   return (
-    <Link to={to} className="group inline-flex items-center gap-2 text-[14px] font-medium text-metal-300 transition-colors duration-200 hover:text-metal-50">
-      <LuArrowLeft size={14} aria-hidden className="nudge nudge-back" />
+    <Link
+      to={to}
+      className={`group inline-flex items-center gap-2 font-medium text-metal-300 transition-colors duration-200 hover:text-metal-50 ${
+        size === "md" ? "text-[16px]" : "text-[14px]"
+      }`}
+    >
+      <Arrow dir="left" className="nudge nudge-back" />
       {label}
     </Link>
   );

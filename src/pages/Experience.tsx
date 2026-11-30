@@ -9,7 +9,7 @@ export default function Experience() {
   const previous = companies.filter((c) => !c.current);
   return (
     <PageShell width={720}>
-      <BackLink to="/" label="Home" arrow="text" />
+      <BackLink to="/" label="Home" size="md" />
       <h1 className="mt-[18px] text-[32px] font-semibold leading-none text-metal-50 lg:text-[40px]">Experience</h1>
       <p className="mt-2.5 text-[16px] leading-[1.6] text-metal-300 lg:text-[18px]">
         Where I’ve worked and what I built there.

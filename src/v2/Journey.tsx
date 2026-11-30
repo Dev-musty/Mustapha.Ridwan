@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight } from "react-icons/lu";
 import roadDesktop from "../assets/journey/road-desktop.svg";
 import roadTablet from "../assets/journey/road-tablet.svg";
 import roadMobile from "../assets/journey/road-mobile.svg";
 import { journey, toolkit, type JourneyStop } from "../content";
-import { SkillGlyph } from "./icons";
+import { Arrow, SkillGlyph } from "./icons";
 import { Corners } from "./ui";
 import { delay, useReveal } from "./useReveal";
 
@@ -147,7 +146,7 @@ function Toolkit({ variant, shown }: { variant: Variant; shown: boolean }) {
         className={`pop ${shown ? "is-visible" : ""} group absolute flex items-center gap-1.5 text-[14px] font-medium leading-[1.4] text-mist`}
         style={{ left: cfg.viewAll.x - 1, top: cfg.viewAll.y - 1, ...delay(cfg.across * 45) }}
       >
-        View all <LuArrowRight size={14} aria-hidden className="nudge nudge-x" />
+        View all <Arrow className="nudge nudge-x" />
       </Link>
     </>
   );
@@ -164,8 +163,8 @@ export function Journey() {
             <h2 id="journey-title" className="absolute left-10 top-0 z-10 w-[400px] text-[40px] font-bold leading-[1.1] tracking-[-0.02em] text-mist">
               JOURNEY
             </h2>
-            <p className="absolute left-10 top-[52px] z-10 whitespace-nowrap font-mono text-[14px] text-white">
-              2+ years · aug 2024 → now
+            <p className="absolute left-10 top-[52px] z-10 flex items-center gap-[0.6ch] whitespace-nowrap font-mono text-[14px] text-white">
+              2+ years · aug 2024 <Arrow /> now
             </p>
             <Road variant="desktop" shown={shown} />
           </div>
@@ -203,7 +202,7 @@ function Header({ size }: { size: "md" | "sm" }) {
       <p className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-mist" role="heading" aria-level={2}>
         JOURNEY
       </p>
-      <p className="whitespace-nowrap font-mono text-[14px] leading-[1.4] text-white">2+ years · aug 2024 → now</p>
+      <p className="flex items-center gap-[0.6ch] whitespace-nowrap font-mono text-[14px] leading-[1.4] text-white">2+ years · aug 2024 <Arrow /> now</p>
     </div>
   );
 }

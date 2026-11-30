@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight } from "react-icons/lu";
 import { projects, type Project } from "../content";
+import { Arrow } from "../v2/icons";
 import { BackLink, Corners, PageShell } from "../v2/ui";
 import { delay } from "../v2/useReveal";
 
@@ -45,7 +45,7 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
         <span className="flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-metal-50">
-          Read <LuArrowRight size={14} aria-hidden className="nudge nudge-x" />
+          Read <Arrow className="nudge nudge-x" />
         </span>
       </div>
       <Corners />

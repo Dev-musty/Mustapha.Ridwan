@@ -42,6 +42,31 @@ export function OpenRouterIcon({ size = 24, ...props }: SVGProps<SVGSVGElement> 
   );
 }
 
+/**
+ * Text arrow (← / →) drawn from Geist Medium's own glyph, so it looks the same on
+ * every device and can be centred on the cap height. Sizes with the text (em units).
+ */
+export function Arrow({ dir = "right", className = "" }: { dir?: "left" | "right"; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 71 62.2"
+      width="0.71em"
+      height="0.622em"
+      fill="currentColor"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path
+        d={
+          dir === "left"
+            ? "M43.6 62.2H31.1L0 31.1L31 0H43.5L12.5 31L43.6 62.2ZM71 25.9V36.3H6.1V25.9H71Z"
+            : "M27.4 62.2L58.5 31L27.5 0H40L71 31.1L39.9 62.2H27.4ZM0 25.9H64.9V36.3H0V25.9Z"
+        }
+      />
+    </svg>
+  );
+}
+
 type IconProps = { size?: number; className?: string };
 
 export function SkillGlyph({ icon, size = 16, className }: IconProps & { icon: SkillIcon }) {

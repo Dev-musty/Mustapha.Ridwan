@@ -3,6 +3,7 @@ import { LuArrowUpRight, LuLinkedin, LuMail } from "react-icons/lu";
 import resume from "../assets/MUSTHAPHA RIDWAN RESUME.pdf";
 import { companies, profile, projects, type Company, type Project } from "../content";
 import { Journey } from "../v2/Journey";
+import { Arrow } from "../v2/icons";
 import { Corners, Footer, Logo, Reveal } from "../v2/ui";
 import { delay } from "../v2/useReveal";
 
@@ -74,9 +75,9 @@ function ViewAll({ to, label }: { to: string; label: string }) {
     <Link
       to={to}
       aria-label={label}
-      className="group shrink-0 whitespace-nowrap text-[14px] font-medium text-fog transition-colors duration-200 hover:text-mist lg:text-[16px]"
+      className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] font-medium text-fog transition-colors duration-200 hover:text-mist lg:text-[16px]"
     >
-      View all <span className="nudge nudge-x">→</span>
+      View all <Arrow className="nudge nudge-x" />
     </Link>
   );
 }
