@@ -121,7 +121,7 @@ function RoleItem({ role, last }: { role: Role; last: boolean }) {
       {/* Animates height from 0 to auto via grid rows; inert while closed. */}
       <div id={id} className="dd-panel" data-open={open} inert={!open}>
         <div>
-          <div className="pt-[18px] md:pl-[42px]">
+          <div className="pt-[18px] pl-[42px]">
             <Points items={role.points} gap="gap-3 lg:gap-3.5" stagger />
             {role.stack.length > 0 && (
               <ul className="flex flex-wrap gap-2 pt-[22px] lg:pt-6" aria-label="Stack">

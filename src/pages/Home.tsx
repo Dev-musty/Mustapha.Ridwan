@@ -12,7 +12,7 @@ export default function Home() {
       <div className="grid-bg absolute inset-0" aria-hidden />
       <div className="relative">
         <header className="px-5 pt-6 pb-10 md:px-12 md:pt-7 md:pb-11 lg:px-20 lg:pt-8 lg:pb-8">
-          <div className="rise mx-auto flex h-5 max-w-[1280px] items-center md:h-6 lg:h-11">
+          <div className="rise mx-auto flex h-7 max-w-[1280px] items-center md:h-8 lg:h-11">
             <Logo />
           </div>
         </header>

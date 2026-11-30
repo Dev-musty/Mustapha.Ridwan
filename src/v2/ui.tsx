@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
 import { profile } from "../content";
+import lockup from "../assets/brand/mustrid-lockup.svg";
 import { delay, useReveal } from "./useReveal";
 
 /* ---------- Scroll reveal wrapper ---------- */
@@ -43,15 +44,15 @@ export function Corners({ size = 14 }: { size?: number }) {
 
 /* ---------- Logo ---------- */
 
-export function Logo({ tone = "landing" }: { tone?: "landing" | "page" }) {
+/**
+ * Brand lockup: MR mark + "mustrid", exported from Figma as one outlined SVG
+ * so the wordmark sits on the same baseline as the MR letters.
+ * 28px tall on mobile, 32px from tablet up.
+ */
+export function Logo() {
   return (
-    <Link
-      to="/"
-      aria-label="MustRid, home"
-      className="font-brand font-extrabold text-[20px] md:text-[24px] leading-none tracking-[-0.03em] whitespace-nowrap"
-    >
-      <span className={tone === "landing" ? "text-fog" : "text-metal-300"}>&gt;</span>
-      <span className={tone === "landing" ? "text-mist" : "text-metal-50"}>MustRid_</span>
+    <Link to="/" aria-label="mustrid, home" className="hover-lift flex items-center">
+      <img src={lockup} alt="" width={119} height={32} className="h-7 w-auto md:h-8" />
     </Link>
   );
 }
@@ -60,8 +61,8 @@ export function Logo({ tone = "landing" }: { tone?: "landing" | "page" }) {
 export function PageHeader() {
   return (
     <header className="px-5 pt-6 md:px-12 md:pt-7 lg:px-20 lg:pt-8">
-      <div className="mx-auto flex h-5 max-w-[1280px] items-center md:h-6 lg:h-11">
-        <Logo tone="page" />
+      <div className="mx-auto flex h-7 max-w-[1280px] items-center md:h-8 lg:h-11">
+        <Logo />
       </div>
     </header>
   );
