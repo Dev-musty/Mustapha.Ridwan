@@ -6,7 +6,7 @@ import taskAgentShot from "./assets/ai.png";
 
 export const profile = {
   name: "Mustapha Ridwan",
-  email: "mustapharid19@gmail.com",
+  email: "mustaphatemitope19@gmail.com",
   linkedin: "https://www.linkedin.com/in/ridwan-mustapha001",
   github: "https://github.com/Dev-musty",
   domain: "Mustrid.dev",

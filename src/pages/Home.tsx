@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { LuArrowUpRight, LuLinkedin, LuMail } from "react-icons/lu";
-import resume from "../assets/MUSTHAPHA RIDWAN RESUME.pdf";
 import { companies, profile, projects, type Company, type Project } from "../content";
 import { Journey } from "../v2/Journey";
 import { Arrow } from "../v2/icons";
@@ -58,7 +57,7 @@ function About() {
         <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className={iconBtn}>
           <LuLinkedin size={18} aria-hidden />
         </a>
-        <a href={resume} target="_blank" rel="noreferrer" className="group flex items-center gap-1.5 py-2.5 pl-2 text-[16px] font-medium text-mist">
+        <a href="/resume" target="_blank" rel="noreferrer" className="group flex items-center gap-1.5 py-2.5 pl-2 text-[16px] font-medium text-mist">
           <span className="text-link">Résumé</span>
           <LuArrowUpRight size={14} aria-hidden className="nudge nudge-out" />
         </a>

@@ -79,11 +79,11 @@ export function Footer({ tone = "page" }: { tone?: "landing" | "page" }) {
       <div className="mx-auto flex max-w-[1280px] flex-col gap-12 md:gap-16 lg:gap-[72px]">
         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="flex flex-col gap-3">
-            <h2 className={`${head} font-semibold text-[24px] md:text-[32px] leading-[1.15] max-w-[330px] md:max-w-[420px] lg:max-w-[520px]`}>
-              Hiring for a backend or AI engineering role?
+            <h2 className={`${head} font-semibold text-[24px] md:text-[32px] leading-[1.15] max-w-[350px] md:max-w-[420px] lg:max-w-[600px]`}>
+              Available for collaboration and hire in backend and AI engineering roles
             </h2>
             <p className={`${sub} text-[14px] md:text-[16px]`}>
-              Available for hire. Based in Lagos, open to remote roles.
+              Remote · Lagos, Nigeria (UTC+1)
             </p>
           </div>
           <div className="flex shrink-0 items-start gap-2.5">
