@@ -1,9 +1,6 @@
 // Site content for the V2 portfolio. Copy matches the Figma V4 design.
 // Fields left empty ("") are not shown until you fill them in.
 
-import countryShot from "./assets/country.png";
-import taskAgentShot from "./assets/ai.png";
-
 export const profile = {
   name: "Mustapha Ridwan",
   email: "mustaphatemitope19@gmail.com",
@@ -68,42 +65,77 @@ export type Project = {
   /** Meta line on the landing-page card. */
   cardMeta: string;
   tags: string[];
-  kind: string; // "Personal project", "Hackathon, DevCareer x Raenest"
+  kind: string; // "Personal project"
   stack: string;
   /** Third column in the project details row. */
   extra?: { label: string; value: string };
-  overview: string;
-  impact: string[];
-  liveUrl: string;
-  repoUrl: string;
-  image?: string;
+  /** Paragraphs. Supports `code`, **bold** and *italic*. */
+  overview: string[];
+  /** Optional table under the overview. */
+  capabilities?: { heading: string; rows: [string, string][] };
+  contribution: string[];
+  /** Shown only when filled in. */
+  inProgress?: string;
+  links: { live?: string; source?: string; architecture?: string };
+  /** Banner at the top of the project page. */
+  banner: { kicker: string; prompt?: string; flow: string[]; highlight?: number; footnote?: string };
   featured?: boolean;
+  /** Hidden everywhere until the details are ready. */
+  draft?: boolean;
 };
 
-export const projects: Project[] = [
+export const allProjects: Project[] = [
   {
-    slug: "dfn-tarteeb",
-    name: "DFN Tarteeb",
-    type: "BACKEND",
-    track: "backend",
-    roleShort: "FE dev · BE dev",
-    roles: ["Frontend Developer", "Backend Developer"],
+    slug: "multi-user-task-management-system",
+    name: "Multi-User Task Management System",
+    type: "AI",
+    track: "ai",
+    roleShort: "AI dev",
+    roles: ["AI Developer"],
     summary:
-      "Registration and check-in for a camp of 200+ delegates, with Paystack payments and a volunteer desk.",
-    cardMeta: "Personal project, full-stack  ·  react, nestjs, postgresql",
-    tags: ["Full-stack", "Payments", "Events"],
+      "A conversational AI agent that lets a team assign, track and complete tasks in plain English.",
+    cardMeta: "Personal project  ·  typescript, mastra, gemini",
+    tags: ["AI", "Agents", "TypeScript"],
     kind: "Personal project",
-    stack: "React, NestJS, PostgreSQL",
-    extra: { label: "PAYMENTS", value: "Paystack" },
-    overview:
-      "DFN Tarteeb is a registration and check-in system for a camp. Attendees sign up and pay online with Paystack, and a volunteer desk checks them in on the day.",
-    impact: [
-      "Registration flow with Paystack payments.",
-      "A check-in view and volunteer desk for staff at the event.",
-      "Used to run registration, payments and check-in for 200+ delegates.",
+    stack: "TypeScript, Mastra, Gemini, LibSQL",
+    extra: { label: "PROTOCOL", value: "A2A · JSON-RPC 2.0" },
+    overview: [
+      "A conversational AI agent that lets a team run task assignment in plain English. A project manager types *“Assign the production bug fix to Bola, due next Monday, urgent”*. The agent works out who the task is for, who assigned it, the exact due date and the priority, then saves the task. Team members ask *“What are my tasks?”* or say *“I finished the bug fix”*. The PM asks *“Show me team progress”* and gets each person’s completion rate and open work.",
+      "The agent runs as a TypeScript service on the Mastra agent framework, uses Google Gemini for language understanding, and exposes a standards-based **Agent-to-Agent (A2A) JSON-RPC 2.0 endpoint**. That endpoint lets any chat platform or other agent plug it in without custom integration.",
     ],
-    liveUrl: "", // TODO: add the live URL
-    repoUrl: "",
+    capabilities: {
+      heading: "What it does",
+      rows: [
+        ["Assign tasks to others or to yourself", "`reminderTool`: validates that the due date is in the future and works out when to send a reminder (1 day ahead for high priority, otherwise 1 hour ahead)"],
+        ["See my tasks (tasks, meetings, events and reminders together)", "`getTasks`: groups tasks into open and completed"],
+        ["PM view of team progress", "`getAssignedTasks`: totals plus each assignee’s completion rate"],
+        ["Mark a task complete", "`completeTask`"],
+        ["Understand natural-language dates and priority", "Rules in the system prompt: “next week Monday”, “in 3 days”, “urgent” means high priority"],
+        ["Remember the conversation", "Mastra Memory backed by LibSQL"],
+        ["Use from other agents or platforms", "`POST /a2a/agent/:agentId`, using JSON-RPC 2.0 and the A2A task, artifact and history format"],
+      ],
+    },
+    contribution: [
+      "Designed the task data model and the persistence layer.",
+      "Built the four tools: task creation with reminder scheduling, a personal task view, a PM progress view with per-assignee completion rates, and task completion.",
+      "Wrote the agent’s system prompt: role detection (PM or team member), natural-language date resolution, priority detection and output formats.",
+      "Built the A2A JSON-RPC 2.0 endpoint from scratch: request validation, the A2A response format (task, artifacts, history) and tool results surfaced as data artifacts.",
+      "Wrapped the tools as Mastra workflows, and set up observability, logging and API docs.",
+    ],
+    inProgress:
+      "Moving to WhatsApp 1:1 chat with ClickUp as the source of truth. PMs assign tickets and team members check and close them without leaving WhatsApp.",
+    links: {
+      architecture:
+        "https://www.figma.com/board/LFDT9R1xhoWJt3kkHbC6F1/Multi-User-Task-Management-System---Current-Architecture?node-id=2-53&t=nwMcBouBSMaVXECn-1",
+      source: "https://github.com/Dev-musty/Multi-User-Task-Management-System",
+    },
+    banner: {
+      kicker: "AI AGENT · A2A JSON-RPC 2.0",
+      prompt: "Assign the production bug fix to Bola, due next Monday, urgent",
+      flow: ["Chat or agent", "A2A · JSON-RPC 2.0", "Mastra agent · Gemini", "Task tools", "LibSQL memory"],
+      highlight: 2,
+      footnote: "POST /a2a/agent/:agentId",
+    },
     featured: true,
   },
   {
@@ -120,16 +152,17 @@ export const projects: Project[] = [
     kind: "Personal project",
     stack: "NestJS, Paystack, JWT",
     extra: { label: "PAYMENTS", value: "Paystack" },
-    overview:
+    overview: [
       "Signed-webhook deposits, wallet transfers and scoped API keys with expiry and rollover.",
-    impact: [],
-    liveUrl: "",
-    repoUrl: "",
+    ],
+    contribution: [],
+    links: {},
+    banner: { kicker: "BACKEND · FINTECH", flow: ["Signed webhook", "Deposit", "Wallet transfers", "Scoped API keys"], highlight: 2 },
     featured: true,
   },
   {
-    slug: "rag-document-search",
-    name: "RAG Document Search",
+    slug: "ai-document-rag",
+    name: "AI-Powered Document RAG",
     type: "AI",
     track: "ai",
     roleShort: "BE dev · AI dev",
@@ -140,80 +173,37 @@ export const projects: Project[] = [
     tags: ["AI", "RAG", "Search"],
     kind: "Personal project",
     stack: "NestJS, Pinecone, ChromaDB",
-    overview:
+    overview: [
       "Chunks documents, embeds them with OpenRouter and answers from Pinecone or ChromaDB.",
-    impact: [],
-    liveUrl: "",
-    repoUrl: "",
-    featured: true,
-  },
-  {
-    slug: "talentlens",
-    name: "TalentLens",
-    type: "AI",
-    track: "ai",
-    roleShort: "BE dev",
-    roles: ["Backend Developer"],
-    summary:
-      "Ranks freelancers on fit, testimonials and price with Gemini, and gates who can bid.",
-    cardMeta: "Hackathon, DevCareer x Raenest  ·  nestjs, supabase, gemini",
-    tags: ["AI", "Marketplace", "Hackathon"],
-    kind: "Hackathon, DevCareer x Raenest",
-    stack: "NestJS, Supabase, Gemini",
-    overview:
-      "Ranks freelancers on fit, testimonials and price with Gemini, and gates who can bid.",
-    impact: [],
-    liveUrl: "",
-    repoUrl: "",
-    featured: true,
-  },
-  {
-    slug: "multi-user-task-manager",
-    name: "Multi-User Task Manager",
-    type: "AI",
-    track: "ai",
-    roleShort: "AI dev",
-    roles: ["AI Developer"],
-    summary: "A Mastra AI agent that lets a team create and manage shared tasks.",
-    cardMeta: "Personal project  ·  typescript, mastra",
-    tags: ["AI", "Agents", "TypeScript"],
-    kind: "Personal project",
-    stack: "TypeScript, Mastra",
-    overview: "A Mastra AI agent that lets a team create and manage shared tasks.",
-    impact: [
-      "Task assigners can track completion status and get an overview of team progress.",
-      "Keeps conversation context with LibSQL storage, and stores tasks, assigners, assignees and due dates with lowdb.",
-      "Supports agent-to-agent communication over JSON-RPC 2.0.",
     ],
-    liveUrl: "",
-    repoUrl: "https://github.com/Dev-musty/Multi-User-Task-Management-System",
-    image: taskAgentShot,
+    contribution: [],
+    links: {},
+    banner: { kicker: "AI · RAG PIPELINE", flow: ["Documents", "Chunking", "Embeddings · OpenRouter", "Pinecone or ChromaDB", "Answer"], highlight: 2 },
+    featured: true,
   },
   {
-    slug: "country-currency-exchange-api",
-    name: "Country Currency & Exchange API",
+    // TODO: details coming. Stays hidden while draft is true.
+    slug: "senda",
+    name: "Senda",
     type: "BACKEND",
     track: "backend",
-    roleShort: "BE dev",
-    roles: ["Backend Developer"],
-    summary:
-      "Fetches country data from an external API, stores it in a database and serves it through CRUD endpoints.",
-    cardMeta: "Personal project  ·  javascript, mysql",
-    tags: ["REST", "Node.js", "MySQL"],
+    roleShort: "",
+    roles: [],
+    summary: "",
+    cardMeta: "",
+    tags: ["In progress"],
     kind: "Personal project",
-    stack: "JavaScript, MySQL",
-    overview:
-      "Fetches country data from an external API, stores it in a database and serves it through CRUD endpoints.",
-    impact: [
-      "Pulls country data from restcountries.com and exchange rates from open.er-api.com.",
-      "Caches the data in MySQL, with an endpoint to refresh it from the external APIs.",
-      "Filtering and sorting across all countries, plus a status endpoint with the total count and last refresh time.",
-    ],
-    liveUrl: "",
-    repoUrl: "https://github.com/Dev-musty/Country-Currency-and-Exchange-API",
-    image: countryShot,
+    stack: "",
+    overview: [],
+    contribution: [],
+    links: {},
+    banner: { kicker: "IN PROGRESS", flow: [] },
+    draft: true,
   },
 ];
+
+/** Projects shown on the site (drafts excluded). */
+export const projects = allProjects.filter((p) => !p.draft);
 
 export const projectBySlug = (slug: string | undefined) =>
   projects.find((p) => p.slug === slug);

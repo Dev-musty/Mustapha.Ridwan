@@ -10,7 +10,7 @@ export default function Projects() {
       <BackLink to="/" label="Home" />
       <h1 className="mt-5 text-[32px] font-semibold leading-[1.15] text-metal-50 md:text-[40px]">Projects</h1>
       <p className="mt-3 text-[16px] leading-[1.6] text-metal-300 lg:text-[18px]">
-        Personal backend and AI projects, plus one hackathon entry.
+        Backend and AI projects I’ve built, from agents to payments.
       </p>
       <ul className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 lg:mt-12 lg:gap-5">
         {projects.map((p, i) => (

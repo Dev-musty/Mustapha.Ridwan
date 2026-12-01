@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { LuArrowUpRight, LuImage } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 import { projectBySlug } from "../content";
+import { ProjectBanner } from "../v2/ProjectBanner";
+import { RichText } from "../v2/RichText";
 import { BackLink, Corners, PageShell, Points } from "../v2/ui";
 
 const label = "font-mono text-[12px] font-medium leading-[1.4] tracking-[0.06em] text-metal-300";
+const body = "text-[16px] leading-[1.65] text-metal-200 lg:text-[18px]";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -22,22 +26,15 @@ export default function ProjectDetail() {
     project.extra ?? { label: "TYPE", value: project.kind },
   ];
 
+  const { links } = project;
+  const hasLinks = links.architecture || links.source || links.live;
+
   return (
     <PageShell width={800} top="detail">
       <BackLink to="/projects" label="Projects" />
 
-      <figure className="card relative mt-6 flex aspect-video w-full flex-col items-center justify-center gap-2.5 overflow-visible bg-white/[0.03]">
-        {project.image ? (
-          <img src={project.image} alt={`${project.name} screenshot`} className="absolute inset-0 size-full object-cover" />
-        ) : (
-          <>
-            <LuImage size={28} aria-hidden className="text-metal-300" />
-            <figcaption className="flex flex-col items-center gap-2.5 font-mono text-metal-300">
-              <span className="text-[14px] font-medium">Project screenshot</span>
-              <span className="text-[12px]">16 : 9 · 1600 × 900</span>
-            </figcaption>
-          </>
-        )}
+      <figure className="card relative mt-6 aspect-video w-full overflow-visible">
+        <ProjectBanner project={project} />
         <Corners size={16} />
       </figure>
 
@@ -67,34 +64,82 @@ export default function ProjectDetail() {
         ))}
       </dl>
 
-      <section className="mt-12" aria-labelledby="overview">
-        <h2 id="overview" className={label}>OVERVIEW</h2>
-        <p className="mt-3 text-[16px] leading-[1.65] text-metal-200 lg:text-[18px]">{project.overview}</p>
-      </section>
-
-      <section className="mt-12" aria-labelledby="my-role">
-        <h2 id="my-role" className={label}>MY ROLE</h2>
-        <div className="mt-3">
-          <Points items={project.roles} size="lg" />
+      <Section id="overview" title="OVERVIEW">
+        <div className="flex flex-col gap-4">
+          {project.overview.map((p) => (
+            <p key={p.slice(0, 32)} className={body}>
+              <RichText text={p} />
+            </p>
+          ))}
         </div>
-      </section>
-
-      {project.impact.length > 0 && (
-        <section className="mt-12" aria-labelledby="impact">
-          <h2 id="impact" className={label}>CONTRIBUTION &amp; IMPACT</h2>
-          <div className="mt-3">
-            <Points items={project.impact} size="lg" />
+        {project.capabilities && (
+          <div className="mt-8">
+            <h3 className="text-[16px] font-semibold text-metal-50 lg:text-[18px]">{project.capabilities.heading}</h3>
+            <table className="mt-3 w-full border-collapse text-left">
+              <thead className="hidden md:table-header-group">
+                <tr className="border-b border-white/10">
+                  <th className={`${label} w-[38%] py-2.5 pr-6 font-medium`}>CAPABILITY</th>
+                  <th className={`${label} py-2.5 font-medium`}>HOW</th>
+                </tr>
+              </thead>
+              <tbody>
+                {project.capabilities.rows.map(([what, how]) => (
+                  <tr key={what} className="flex flex-col gap-1.5 border-b border-white/10 py-3.5 md:table-row md:py-0">
+                    <td className="align-top text-[15px] font-medium leading-[1.55] text-metal-50 md:py-3.5 md:pr-6 lg:text-[16px]">
+                      {what}
+                    </td>
+                    <td className="align-top text-[15px] leading-[1.6] text-metal-200 md:py-3.5 lg:text-[16px]">
+                      <RichText text={how} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </section>
+        )}
+      </Section>
+
+      {project.roles.length > 0 && (
+        <Section id="my-role" title="MY ROLE">
+          <Points items={project.roles} size="lg" />
+        </Section>
       )}
 
-      {(project.liveUrl || project.repoUrl) && (
-        <div className="mt-12 flex flex-wrap gap-6">
-          {project.liveUrl && <OutLink href={project.liveUrl}>Visit live site</OutLink>}
-          {project.repoUrl && <OutLink href={project.repoUrl}>View code on GitHub</OutLink>}
+      {project.contribution.length > 0 && (
+        <Section id="contribution" title="CONTRIBUTION">
+          <Points items={project.contribution} size="lg" />
+        </Section>
+      )}
+
+      {project.inProgress && (
+        <Section id="in-progress" title="IN PROGRESS">
+          <div className="card relative px-5 py-4 md:px-6 md:py-5">
+            <p className={body}>
+              <RichText text={project.inProgress} />
+            </p>
+          </div>
+        </Section>
+      )}
+
+      {hasLinks && (
+        <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3">
+          {links.architecture && <OutLink href={links.architecture}>Architecture diagram</OutLink>}
+          {links.source && <OutLink href={links.source}>Source code</OutLink>}
+          {links.live && <OutLink href={links.live}>Visit live site</OutLink>}
         </div>
       )}
     </PageShell>
+  );
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section className="mt-12" aria-labelledby={id}>
+      <h2 id={id} className={label}>
+        {title}
+      </h2>
+      <div className="mt-3">{children}</div>
+    </section>
   );
 }
 
